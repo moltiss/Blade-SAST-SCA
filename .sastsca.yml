@@ -1,0 +1,14 @@
+# Stage 1: SAST core. SCA will be added separately.
+fail_on: high
+exclude:
+  - tests/
+  - fuzz/
+  - test_*.py
+  - '*_test.py'
+  - '*_backup.py'
+  - '*.test.js'
+  - '*.spec.js'
+  - reports/
+rules:
+  SAST-001: true
+  SAST-002: true

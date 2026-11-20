@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blade-sastsca"
+version = "0.1.0"
+description = "Educational static security analyzer for Blade"
+requires-python = ">=3.10"
+dependencies = ["pathspec>=0.12.1,<2", "PyYAML>=6,<7"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+sastsca = "sastsca.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sastsca*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
