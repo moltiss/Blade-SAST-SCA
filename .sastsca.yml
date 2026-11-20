@@ -1,4 +1,4 @@
-# Stage 2: five SAST rules. SCA will be added separately.
+# Stage 3: five SAST rules and OSV dependency analysis.
 fail_on: high
 exclude:
   - tests/
