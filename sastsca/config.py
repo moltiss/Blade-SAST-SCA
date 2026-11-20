@@ -1,4 +1,5 @@
 from pathlib import Path
+from .rules import RULES
 import yaml
 
 LEVELS = {"low": 1, "medium": 2, "high": 3, "critical": 4}
@@ -21,7 +22,7 @@ def load_config(path: Path, fail_on=None):
         raise ValueError("Invalid fail_on severity")
     if not isinstance(rules, dict) or any(type(v) is not bool for v in rules.values()):
         raise ValueError("rules must map rule IDs to booleans")
-    if set(rules) - {"SAST-001", "SAST-002"}:
+    if set(rules) - {rule.RULE_ID for rule in RULES}:
         raise ValueError("Unknown rule ID in config")
     if not isinstance(excludes, list) or any(not isinstance(v, str) for v in excludes):
         raise ValueError("exclude must be a list of gitignore-style patterns")

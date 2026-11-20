@@ -11,7 +11,7 @@ from .reporters import json as json_reporter, markdown
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="sastsca")
     sub = parser.add_subparsers(dest="action", required=True)
-    scan = sub.add_parser("scan", help="Scan source files (stage 1 SAST only)")
+    scan = sub.add_parser("scan", help="Scan source files (stage 2 SAST only)")
     scan.add_argument("--path", required=True, type=Path)
     scan.add_argument("--format", choices=("json", "md"), default="json")
     scan.add_argument("--fail-on", choices=tuple(LEVELS))
@@ -29,7 +29,7 @@ def main(argv=None):
         for hit in hits:
             summary[hit["severity"].lower()] += 1
         code = 2 if errors else int(any(summary[k] and LEVELS[k] >= LEVELS[config["fail_on"]] for k in LEVELS))
-        report = {"stage": 1, "source_files": count, "manifests": [p.relative_to(root).as_posix() for p in files if p.name in MANIFEST_NAMES],
+        report = {"stage": 2, "source_files": count, "manifests": [p.relative_to(root).as_posix() for p in files if p.name in MANIFEST_NAMES],
                   "summary": summary, "findings": hits, "errors": errors,
                   "sca": {"status": "not_implemented"}, "fail_on": config["fail_on"], "exit_code": code}
         result = (json_reporter if args.format == "json" else markdown).render(report)
