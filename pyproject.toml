@@ -7,7 +7,7 @@ name = "blade-sastsca"
 version = "0.1.0"
 description = "Educational static security analyzer for Blade"
 requires-python = ">=3.10"
-dependencies = ["pathspec>=0.12.1,<2", "PyYAML>=6,<7"]
+dependencies = ["pathspec>=0.12.1,<2", "PyYAML>=6,<7", "packaging>=24,<27", "semver>=3,<4"]
 
 [project.optional-dependencies]
 test = ["pytest>=8,<10"]

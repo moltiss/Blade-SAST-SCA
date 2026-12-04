@@ -1,4 +1,4 @@
-# Stage 1: SAST core. SCA will be added separately.
+# Stage 3: five SAST rules and OSV dependency analysis.
 fail_on: high
 exclude:
   - tests/
@@ -12,3 +12,6 @@ exclude:
 rules:
   SAST-001: true
   SAST-002: true
+  SAST-003: true
+  SAST-004: true
+  SAST-005: true
